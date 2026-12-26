@@ -3,66 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1f6f5c">
+<meta name="theme-color" content="#DDF0E2">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>주유기록</title>
 <style>
-:root{--bg:#f4f6f5;--card:#fff;--text:#18211e;--sub:#66736e;--line:#dde3e0;--main:#1f6f5c;--on:#fff;--bad:#c0392b}
-@media (prefers-color-scheme:dark){:root{--bg:#121715;--card:#1c2320;--text:#e8eeeb;--sub:#96a49e;--line:#2e3834;--main:#48b99a;--on:#0d1512;--bad:#ff7b6b}}
+:root{--ground:#F6F7F9;--card:#fff;--fill:#F3F4F6;--text:#111214;--quiet:#6B7078;--faint:#9AA0A8;--key:#000;--on-key:#fff;--danger:#B3261E;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--ground:#101114;--card:#1B1D22;--fill:rgb(255 255 255/.07);--text:#F4F5F7;--quiet:#B6BAC4;--faint:#7E8490;--key:#F4F5F7;--on-key:#111214;--danger:#FF9E97}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header,main{max-width:640px;margin:0 auto;padding:12px 16px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-label{display:block;font-size:13px;color:var(--sub);margin-bottom:8px}
-input,select,textarea{display:block;width:100%;margin-top:3px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:16px}
-input[type=checkbox]{display:inline;width:auto;margin:0 6px 0 0}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-button{font:inherit;padding:10px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
-button.main{background:var(--main);border-color:var(--main);color:var(--on);font-weight:700}
-button.small{padding:5px 10px;font-size:13px}
-button.del{color:var(--bad)}
-.wide{width:100%;margin-top:4px}
-.btns{display:flex;gap:8px;flex-wrap:wrap}
-.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.item:first-child{border-top:0}
-.sub{font-size:13px;color:var(--sub)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.kpi b{display:block;font-size:16px}
-.bar{height:6px;border-radius:3px;background:var(--main);margin-top:4px}
-.seg button.on{background:var(--main);color:var(--on);border-color:var(--main)}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;border-radius:0;padding:14px 0;background:none;color:var(--sub)}
-nav button.on{color:var(--main);font-weight:700}
-.hide{display:none}
-.msg{font-size:13px;color:var(--sub);margin:6px 0}
+body{margin:0;background:var(--ground);color:var(--text);font:15px/1.5 Pretendard,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+body.locked{overflow:hidden}
+.hide,[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:16px 16px 0}
+button{font:inherit;font-size:13.5px;font-weight:600;color:var(--text);border:0;background:var(--fill);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
+button:active{transform:scale(.97)}
+input,select,textarea{display:block;width:100%;min-width:0;min-height:48px;margin-top:6px;padding:0 14px;border:0;border-radius:12px;background:var(--fill);color:var(--text);font:inherit;font-size:16px;appearance:none;-webkit-appearance:none}
+select option{background:var(--card);color:var(--text)}
+textarea{padding:12px 14px;min-height:78px}
+input[type=checkbox]{appearance:auto;-webkit-appearance:auto;display:inline;width:18px;height:18px;min-height:0;margin:0 8px 0 0;vertical-align:-3px;accent-color:var(--key)}
+label{display:block;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--quiet);min-width:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h2{margin:0;font-size:16px;font-weight:700}
+.sub{font-size:12.5px;color:var(--quiet)}
+.pill{background:var(--card);border-radius:999px;white-space:nowrap}
+.account{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.hero{margin-top:14px;border-radius:20px;padding:14px 16px;color:#173B2A;background:#DDF0E2}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:0 0 auto;border-radius:999px}
+.hero button{background:rgb(255 255 255/.6);color:#173B2A;border-radius:999px}
+.hero button.on{background:#2E6B4A;color:#fff}
+.seg{display:flex;gap:2px;margin-top:10px;padding:3px;border-radius:999px;background:rgb(255 255 255/.6)}
+.hero .seg button{flex:1;background:none}
+.hero .seg button.on{background:#2E6B4A}
+.label{font-size:12.5px;color:#4C6B59;margin-top:12px}
+.big{font-size:clamp(28px,8.5vw,38px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.mid{font-size:clamp(20px,5.6vw,26px);font-weight:700;line-height:1.2}
+.costs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.costs div{background:rgb(255 255 255/.6);border-radius:12px;padding:8px 12px;font-size:12.5px}
+.costs b{display:block;font-size:16px}
+#chart svg{display:block;width:100%;height:auto;margin-top:6px}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.primary{background:var(--key);color:var(--on-key);min-height:52px;border-radius:14px;font-size:16px;font-weight:700}
+.add .alt{background:var(--card);color:var(--text)}
+.wide{width:100%;margin-top:14px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.filters{display:flex;gap:8px;margin-top:10px}
+.filters button{border-radius:999px}
+.filters button.on,.pick.on{background:var(--key);color:var(--on-key)}
+.rec{display:block;width:100%;text-align:left;margin-top:10px;padding:12px 14px;border-radius:14px;font-weight:400}
+.rec .head b{font-size:15px}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--key);color:var(--on-key);margin-right:6px}
+.empty{padding:18px 8px 6px;text-align:center;color:var(--quiet);font-size:13.5px}
+.line{padding:10px 14px;margin-top:8px;background:var(--fill);border-radius:14px}
+.overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgb(0 0 0/.45)}
+.sheet{width:100%;max-width:640px;max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:20px 20px 0 0;padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet>.head{position:sticky;top:0;z-index:2;background:var(--card);padding:14px 0 6px}
+.sheet h2{font-size:18px;font-weight:800}
+.x{width:44px;padding:0;border-radius:999px}
+.picks{display:flex;flex-direction:column;gap:6px;max-height:196px;overflow-y:auto;margin-top:8px}
+.pick{display:flex;justify-content:space-between;gap:8px;align-items:center;text-align:left;flex-shrink:0}
+.del{width:100%;margin-top:10px;color:var(--danger)}
+.msg{font-size:12.5px;color:var(--quiet);margin-top:6px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 </style>
 </head>
 <body>
-<header>
-  <h1>⛽ 주유기록</h1>
-  <div><span id="who" class="sub">이 기기에 저장 중</span> <button id="loginBtn" class="small hide">구글 로그인</button></div>
-</header>
-<main>
-  <label>차량 선택<select id="curVehicle"></select></label>
+<div class="wrap">
+  <header class="top">
+    <div><h1>주유·연비</h1><div class="sub">차량별 주유·정비 기록으로 연비와 지출을 챙겨요</div></div>
+    <button type="button" class="pill" data-open="carSheet">🚗 차량 관리</button>
+  </header>
+  <div class="account"><span id="who" class="sub">이 기기에 저장 중</span><button id="loginBtn" class="pill hide">구글 로그인</button></div>
+  <select id="curVehicle" hidden></select>
 
-  <!-- 주유 -->
-  <section id="tab-fuel">
-    <div class="card">
-      <h2>결제 문자로 입력</h2>
-      <textarea id="sms" rows="3" placeholder="카드 결제 문자를 붙여넣으세요" aria-label="결제 문자"></textarea>
-      <div class="btns" style="margin-top:8px"><button id="pasteBtn">📋 붙여넣기</button><button id="parseBtn" class="main">문자 분석</button></div>
+  <section class="hero" id="hero" aria-label="요약과 추이">
+    <div class="chips" id="carChips"></div>
+    <div class="seg" id="period"><button data-p="week">주별</button><button data-p="month" class="on">월별</button><button data-p="year">연도별</button></div>
+    <div class="label">평균 연비</div><div class="big" id="statEff"></div>
+    <div class="row"><div><div class="label">총 지출</div><div class="mid" id="statMoney"></div></div><div><div class="label">누적 거리</div><div class="mid" id="statDist"></div></div></div>
+    <div class="costs"><div>주유비<b id="statFuel"></b></div><div>정비비<b id="statMaint"></b></div></div>
+    <div class="head" style="margin-top:14px"><span class="label" style="margin:0">추이</span>
+      <div id="metric"><button data-m="money" class="on">금액</button> <button data-m="dist">거리</button> <button data-m="eff">연비</button></div></div>
+    <div id="chart"></div>
+  </section>
+
+  <div class="add">
+    <button type="button" class="primary" data-add="fuels">＋ 주유 기록</button>
+    <button type="button" class="primary alt" data-add="maints">＋ 정비 기록</button>
+  </div>
+
+  <section class="card">
+    <div class="head"><h2>주유·정비 내역</h2><span class="sub" id="recCount"></span></div>
+    <div class="filters" id="filters"><button data-f="all" class="on">전체</button><button data-f="fuels">주유</button><button data-f="maints">정비</button></div>
+    <div id="recordList"></div>
+  </section>
+  <section class="card">
+    <h2>기간별 합계</h2><div id="statList"></div>
+    <p class="sub">연비는 '가득' 기록 사이의 거리 ÷ 그 사이 주유량으로 계산합니다.</p>
+  </section>
+</div>
+
+<div class="overlay" id="fuelSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fuelTitle">
+  <div class="head"><h2 id="fuelTitle">주유 입력</h2><button type="button" class="x" data-close aria-label="닫기">✕</button></div>
+  <form id="fuelForm">
+      <label>차량<select class="carSel"></select></label>
+<textarea id="sms" rows="3" placeholder="카드 결제 문자를 붙여넣으세요" aria-label="결제 문자"></textarea>
+      <div class="btns"><button id="pasteBtn">📋 붙여넣기</button><button id="parseBtn" class="primary">문자 분석</button></div>
       <div id="smsMsg" class="msg"></div><div id="smsChoices" class="btns"></div>
-    </div>
-    <form id="fuelForm" class="card">
-      <h2 id="fuelTitle">주유 입력</h2>
       <button type="button" id="findBtn" class="wide">📍 현재 위치 주유소 찾기</button>
       <div id="stationMsg" class="msg"></div>
-      <label id="stationListWrap" class="hide">주변 주유소 (가까운 순)<select id="stationList"></select></label>
+      <div id="stationListWrap" class="picks hide"></div>
       <label>주유소 / 충전소<input name="station"></label>
       <div class="row">
         <label>날짜·시간<input name="date" type="datetime-local" required></label>
@@ -75,24 +129,15 @@ nav button.on{color:var(--main);font-weight:700}
       <label><span class="qtyLabel">주유량 (L)</span><input name="qty" type="number" inputmode="decimal" min="0.001" step="any" required></label>
       <label><input type="checkbox" name="full" checked>가득 주유/충전 (연비 계산 기준)</label>
       <label>메모<input name="memo"></label>
-      <button class="main wide">저장</button>
+      <button class="primary wide">저장</button>
       <button type="button" class="wide hide cancel">수정 취소</button>
     </form>
-    <div class="card"><h2>주유 내역</h2><div id="fuelList"></div></div>
-  </section>
-
-  <!-- 통계 -->
-  <section id="tab-stats" class="hide">
-    <div class="btns seg" id="period" style="margin-bottom:12px"><button data-p="week">주별</button><button data-p="month" class="on">월별</button><button data-p="year">연도별</button></div>
-    <div class="kpis" id="kpis"></div>
-    <div class="card"><div id="statList"></div></div>
-    <p class="sub">연비는 '가득' 기록 사이의 거리 ÷ 그 사이 주유량으로 계산합니다. 가득 기록이 2번 이상 쌓이면 표시됩니다.</p>
-  </section>
-
-  <!-- 정비 -->
-  <section id="tab-maint" class="hide">
-    <form id="maintForm" class="card">
-      <h2 id="maintTitle">정비 기록 입력</h2>
+      <button type="button" class="del hide" data-del="fuels">삭제</button>
+</div></div>
+<div class="overlay" id="maintSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="maintTitle">
+  <div class="head"><h2 id="maintTitle">정비 기록 입력</h2><button type="button" class="x" data-close aria-label="닫기">✕</button></div>
+  <form id="maintForm">
+      <label>차량<select class="carSel"></select></label>
       <div class="row">
         <label>항목<select name="type"><option>엔진오일</option><option>타이어</option><option>브레이크</option><option>배터리</option><option>에어컨 필터</option><option>에어 필터</option><option>와이퍼</option><option>냉각수</option><option>미션오일</option><option>세차</option><option>검사</option><option>기타</option></select></label>
         <label>날짜<input name="date" type="date" required></label>
@@ -107,16 +152,14 @@ nav button.on{color:var(--main);font-weight:700}
         <label>다음 교체 거리 (km)<input name="nextOdo" type="number" inputmode="numeric" min="0" step="any"></label>
         <label>다음 교체 날짜<input name="nextDate" type="date"></label>
       </div>
-      <button class="main wide">저장</button>
+      <button class="primary wide">저장</button>
       <button type="button" class="wide hide cancel">수정 취소</button>
     </form>
-    <div class="card"><h2>정비 내역</h2><div id="maintList"></div></div>
-  </section>
-
-  <!-- 차량·설정 -->
-  <section id="tab-car" class="hide">
-    <form id="carForm" class="card">
-      <h2 id="carTitle">차량 등록</h2>
+      <button type="button" class="del hide" data-del="maints">삭제</button>
+</div></div>
+<div class="overlay" id="carSheet" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="carTitle">
+  <div class="head"><h2 id="carTitle">차량 등록</h2><button type="button" class="x" data-close aria-label="닫기">✕</button></div>
+  <form id="carForm">
       <label>차량 이름<input name="name" required placeholder="예: 출퇴근차"></label>
       <div class="row">
         <label>차량 종류<select name="kind"><option>경차</option><option>소형</option><option>준중형</option><option selected>중형</option><option>대형</option><option>SUV</option><option>승합</option><option>화물</option><option>이륜</option></select></label>
@@ -126,19 +169,15 @@ nav button.on{color:var(--main);font-weight:700}
         <label>차량번호 (선택)<input name="plate"></label>
         <label>등록 시 누적거리 (km)<input name="odo" type="number" inputmode="decimal" min="0" step="any"></label>
       </div>
-      <button class="main wide">저장</button>
+      <button class="primary wide">저장</button>
       <button type="button" class="wide hide cancel">수정 취소</button>
     </form>
-    <div class="card"><h2>등록 차량</h2><div id="carList"></div></div>
-    <div class="card"><h2>백업</h2>
-      <div class="btns"><button id="exportBtn">내보내기 (JSON)</button><button id="importBtn">가져오기</button></div>
-      <input type="file" id="importFile" accept=".json,application/json" class="hide">
-    </div>
-  </section>
-</main>
-<nav>
-  <button data-tab="fuel" class="on">주유</button><button data-tab="stats">통계</button><button data-tab="maint">정비</button><button data-tab="car">차량</button>
-</nav>
+      <button type="button" class="del hide" data-del="vehicles">삭제</button>
+  <h2 style="margin-top:20px">등록 차량</h2><div id="carList"></div>
+  <h2 style="margin-top:20px">백업</h2>
+  <div class="btns"><button type="button" id="exportBtn">내보내기 (JSON)</button><button type="button" id="importBtn">가져오기</button></div>
+  <input type="file" id="importFile" accept=".json,application/json" class="hide">
+</div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js" defer></script>
 <script type="module">
@@ -237,48 +276,77 @@ function periodKey(date, p) {
 }
 
 /* ---------- 화면 ---------- */
-let period = "month";
+let period = "month", metric = "money", filter = "all";
 const eff = (dist, qty, unit) => qty ? `${num(dist/qty, 2)} km/${unit}` : "-";
-const actions = (col, id) => `<div class="btns" style="flex-wrap:nowrap;align-self:center"><button class="small" data-edit="${col}" data-id="${esc(id)}">수정</button><button class="small del" data-del="${col}" data-id="${esc(id)}">삭제</button></div>`;
-const empty = t => `<div class="sub">${t}</div>`;
+const empty = t => `<div class="empty">${t}</div>`;
+const recBtn = (col, id, inner) => `<button type="button" class="rec" data-edit="${col}" data-id="${esc(id)}">${inner}</button>`;
+function drawChart(groups, unit) {
+  const keys = Object.keys(groups).sort().slice(-6);
+  const val = x => metric === "money" ? x.amount + x.maint : metric === "dist" ? x.dist : x.sQty ? x.sDist / x.sQty : 0;
+  if (!keys.length) return $("#chart").innerHTML = `<div class="label">표시할 기록이 없습니다.</div>`;
+  const max = Math.max(...keys.map(k => val(groups[k]))) || 1, W = 320, step = W / keys.length, bw = Math.min(28, step * .6);
+  const short = k => period === "week" ? k.slice(5, 10).replace("-", "/") : period === "month" ? k.slice(6) : k;
+  const label = n => !n ? "" : metric === "money" ? (n >= 10000 ? num(n / 10000, 1) + "만" : num(n, 0)) : num(n, 1);
+  $("#chart").innerHTML = `<svg viewBox="0 0 ${W} 128" role="img" aria-label="기간별 추이 (${metric === "money" ? "원" : metric === "dist" ? "km" : "km/" + unit})" fill="#2E6B4A" font-size="11" text-anchor="middle">` + keys.map((k, i) => {
+    const x = groups[k], n = val(x), h = n / max * 88, cx = step * i + step / 2, top = 108 - h;
+    const mh = metric === "money" && n ? h * x.maint / n : 0;
+    return `<rect x="${cx - bw/2}" y="${top}" width="${bw}" height="${h}" rx="4"/>` + (mh ? `<rect x="${cx - bw/2}" y="${top}" width="${bw}" height="${mh}" rx="4" fill="#E39B23"/>` : "") +
+      `<text x="${cx}" y="${top - 5}">${label(n)}</text><text x="${cx}" y="124" opacity=".72">${short(k)}</text>`;
+  }).join("") + `</svg>`;
+}
 
 function render() {
   const sel = $("#curVehicle"), keep = sel.value || localStorage.getItem("fuelLog.car");
-  sel.innerHTML = db.vehicles.length
+  const options = db.vehicles.length
     ? db.vehicles.map(v => `<option value="${esc(v.id)}">${esc(v.name)} · ${esc(v.kind)} · ${FUEL[v.fuel]?.name}</option>`).join("")
     : `<option value="">차량을 먼저 등록하세요</option>`;
+  sel.innerHTML = options;
   if (db.vehicles.some(v => v.id === keep)) sel.value = keep;
-
-  $("#carList").innerHTML = db.vehicles.map(v => `<div class="item"><div><b>${esc(v.name)}</b><div class="sub">${esc(v.kind)} · ${FUEL[v.fuel]?.name}${v.plate ? " · " + esc(v.plate) : ""}</div></div>${actions("vehicles", v.id)}</div>`).join("") || empty("등록된 차량이 없습니다.");
+  $$(".carSel").forEach(c => { c.innerHTML = options; c.value = c.closest("form").dataset.vid || sel.value; });
 
   const v = car(), unit = v ? FUEL[v.fuel].unit : "L";
+  $("#carChips").innerHTML = db.vehicles.map(c => `<button type="button" data-car="${esc(c.id)}" class="${c.id === v?.id ? "on" : ""}">${esc(c.name)}</button>`).join("") || `<button type="button" data-open="carSheet">＋ 차량 등록</button>`;
+  $("#carList").innerHTML = db.vehicles.map(c => recBtn("vehicles", c.id, `<b>${esc(c.name)}</b><div class="sub">${esc(c.kind)} · ${FUEL[c.fuel]?.name}${c.plate ? " · " + esc(c.plate) : ""} · 눌러서 수정</div>`)).join("") || empty("등록된 차량이 없습니다.");
   $(".priceLabel").textContent = `단가 (원/${unit})`;
   $(".qtyLabel").textContent = `${unit === "kWh" ? "충전량" : "주유량"} (${unit})`;
   $("#findBtn").classList.toggle("hide", v?.fuel === "ev");
+
   const rows = v ? analyze(v) : [];
-
-  $("#fuelList").innerHTML = [...rows].sort((a,b) => b.date.localeCompare(a.date)).map(f => `<div class="item"><div><b>${won(f.amount)}</b> · ${num(f.qty, 2)}${unit}<div class="sub">${esc(f.date.replace("T"," "))} · ${num(f.odo)}km${f.seg ? " · " + eff(f.seg.dist, f.seg.qty, unit) : ""}<br>${esc(f.station)} ${num(f.price)}원/${unit}${f.full ? "" : " · 일부"}${f.memo ? " · " + esc(f.memo) : ""}</div></div>${actions("fuels", f.id)}</div>`).join("") || empty("주유 기록이 없습니다.");
-
-  // 통계
   const maints = v ? db.maints.filter(m => m.vehicleId === v.id) : [];
+  const lastOdo = Math.max(v?.odo || 0, ...rows.map(f => f.odo), ...maints.map(m => m.odo || 0));
+
+  // 요약·기간별 합계
   const groups = {};
   const g = d => groups[periodKey(d, period)] ||= { amount:0, maint:0, dist:0, sDist:0, sQty:0 };
   rows.forEach(f => { const x = g(f.date); x.amount += f.amount; x.dist += f.dist; if (f.seg) { x.sDist += f.seg.dist; x.sQty += f.seg.qty; } });
   maints.forEach(m => { g(m.date + "T00:00").maint += m.amount || 0; });
   const sum = k => Object.values(groups).reduce((s, x) => s + x[k], 0);
-  $("#kpis").innerHTML = [["누적 주유비", won(sum("amount"))], ["누적 거리", num(sum("dist")) + " km"], ["평균 연비", eff(sum("sDist"), sum("sQty"), unit)]]
-    .map(([a,b]) => `<div class="kpi"><span class="sub">${a}</span><b>${b}</b></div>`).join("");
-  const max = Math.max(1, ...Object.values(groups).map(x => x.amount));
-  $("#statList").innerHTML = Object.keys(groups).sort().reverse().map(k => { const x = groups[k]; return `<div class="item" style="display:block"><b>${k}</b><div>${won(x.amount)} · ${num(x.dist)}km · ${eff(x.sDist, x.sQty, unit)}</div>${x.maint ? `<div class="sub">정비비 ${won(x.maint)}</div>` : ""}<div class="bar" style="width:${x.amount / max * 100}%"></div></div>`; }).join("") || empty("표시할 기록이 없습니다.");
+  $("#statEff").textContent = eff(sum("sDist"), sum("sQty"), unit);
+  $("#statMoney").textContent = won(sum("amount") + sum("maint"));
+  $("#statDist").textContent = num(sum("dist")) + " km";
+  $("#statFuel").textContent = won(sum("amount"));
+  $("#statMaint").textContent = won(sum("maint"));
+  drawChart(groups, unit);
+  $("#statList").innerHTML = Object.keys(groups).sort().reverse().map(k => { const x = groups[k]; return `<div class="line"><b>${k}</b><div>${won(x.amount)} · ${num(x.dist)}km · ${eff(x.sDist, x.sQty, unit)}</div>${x.maint ? `<div class="sub">정비비 ${won(x.maint)}</div>` : ""}</div>`; }).join("") || empty("표시할 기록이 없습니다.");
 
-  // 정비
-  const lastOdo = Math.max(v?.odo || 0, ...rows.map(f => f.odo), ...maints.map(m => m.odo || 0));
-  $("#maintList").innerHTML = [...maints].sort((a,b) => b.date.localeCompare(a.date)).map(m => {
+  // 내역
+  const list = [];
+  if (filter !== "maints") rows.forEach(f => list.push([f.date, recBtn("fuels", f.id, `<div class="head"><b>${esc(f.station || "주유")}</b><b>${won(f.amount)}</b></div><div class="sub">${esc(f.date.replace("T"," "))} · ${num(f.odo)}km</div><div>${num(f.qty, 2)}${unit} · ${num(f.price)}원/${unit}${f.full ? "" : " · 일부"}</div>${f.seg ? `<div class="sub">연비 ${eff(f.seg.dist, f.seg.qty, unit)}</div>` : ""}${f.memo ? `<div class="sub">${esc(f.memo)}</div>` : ""}`)]));
+  if (filter !== "fuels") maints.forEach(m => {
     const due = (m.nextOdo && lastOdo >= m.nextOdo) || (m.nextDate && ymd(new Date()) >= m.nextDate);
     const next = [m.nextOdo ? num(m.nextOdo) + "km" : "", m.nextDate || ""].filter(Boolean).join(" / ");
-    return `<div class="item"><div><b>${esc(m.type)}</b> · ${won(m.amount)}<div class="sub">${esc(m.date)}${m.odo ? " · " + num(m.odo) + "km" : ""}${m.shop ? " · " + esc(m.shop) : ""}<br>${esc(m.memo)}${next ? `<br><span style="${due ? "color:var(--bad);font-weight:700" : ""}">${due ? "⚠ 교체 시기 " : "다음 "}${next}</span>` : ""}</div></div>${actions("maints", m.id)}</div>`;
-  }).join("") || empty("정비 기록이 없습니다.");
+    list.push([m.date + "T00:00", recBtn("maints", m.id, `<div class="head"><b><span class="badge">정비</span>${esc(m.type)}</b><b>${won(m.amount)}</b></div><div class="sub">${esc(m.date)}${m.odo ? " · " + num(m.odo) + "km" : ""}${m.shop ? " · " + esc(m.shop) : ""}</div>${m.memo ? `<div>${esc(m.memo)}</div>` : ""}${next ? `<div class="sub" style="${due ? "color:var(--danger);font-weight:700" : ""}">${due ? "⚠ 교체 시기 " : "다음 "}${esc(next)}</div>` : ""}`)]);
+  });
+  $("#recCount").textContent = list.length ? list.length + "건" : "";
+  $("#recordList").innerHTML = list.sort((a,b) => b[0].localeCompare(a[0])).map(x => x[1]).join("") || empty("아직 기록이 없어요.");
 }
+
+/* ---------- 시트 ---------- */
+function openSheet(id) {
+  closeSheet(); $("#" + id).hidden = false; document.body.classList.add("locked"); $("#" + id + " .sheet").scrollTop = 0;
+}
+function closeSheet() { $$(".overlay").forEach(o => o.hidden = true); document.body.classList.remove("locked"); }
+const SHEET = { fuels: "fuelSheet", maints: "maintSheet", vehicles: "carSheet" };
 
 /* ---------- 폼 (등록·수정 공통) ---------- */
 const forms = {
@@ -290,8 +358,11 @@ let amountFixed = false;
 function resetForm(col) {
   const { el, title, add } = forms[col];
   el.reset(); delete el.dataset.id; delete el.dataset.vid;
+  $("[data-del]", el.parentElement).classList.add("hide");
+  const cs = $(".carSel", el); if (cs) { cs.disabled = false; cs.value = $("#curVehicle").value; }
   $(title).textContent = add; $(".cancel", el).classList.add("hide");
   if (col === "fuels") {
+    $("#sms").value = ""; $("#smsMsg").textContent = ""; $("#smsChoices").innerHTML = "";
     el.elements.date.value = nowLocal(); amountFixed = false;
     $("#stationListWrap").classList.add("hide"); $("#stationMsg").textContent = "";
     const last = car() && db.fuels.filter(f => f.vehicleId === car().id).sort((a,b) => b.date.localeCompare(a.date))[0];
@@ -302,7 +373,7 @@ function resetForm(col) {
 for (const [col, cfg] of Object.entries(forms)) {
   cfg.el.onsubmit = e => {
     e.preventDefault();
-    if (col !== "vehicles" && !car()) { alert("먼저 차량을 등록하세요."); return showTab("car"); }
+    if (col !== "vehicles" && !car()) { alert("먼저 차량을 등록하세요."); return openSheet("carSheet"); }
     const row = Object.fromEntries(new FormData(cfg.el));
     cfg.nums.forEach(k => row[k] = row[k] === "" ? null : Number(row[k]));
     if (col === "fuels") {
@@ -314,6 +385,7 @@ for (const [col, cfg] of Object.entries(forms)) {
     if (cfg.el.dataset.id) row.id = cfg.el.dataset.id;
     const saved = put(col, row);
     resetForm(col);
+    if (col !== "vehicles") closeSheet();
     if (col === "vehicles" && !row.vehicleId) { $("#curVehicle").value = saved.id; render(); }
   };
   $(".cancel", cfg.el).onclick = () => resetForm(col);
@@ -321,12 +393,14 @@ for (const [col, cfg] of Object.entries(forms)) {
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-edit],[data-del]");
   if (!b) return;
-  const col = b.dataset.edit || b.dataset.del, row = db[col].find(r => r.id === b.dataset.id);
+  const col = b.dataset.edit || b.dataset.del, id = b.dataset.edit ? b.dataset.id : forms[col].el.dataset.id;
+  const row = db[col].find(r => r.id === id);
   if (!row) return;
   if (b.dataset.del) {
     if (!confirm(col === "vehicles" ? "차량과 그 차량의 주유·정비 기록을 모두 삭제할까요?" : "이 기록을 삭제할까요?")) return;
     if (col === "vehicles") for (const c of ["fuels","maints"]) db[c].filter(r => r.vehicleId === row.id).forEach(r => remove(c, r.id));
     if (forms[col].el.dataset.id === row.id) resetForm(col);
+    if (col !== "vehicles") closeSheet();
     return remove(col, row.id);
   }
   const { el, title } = forms[col];
@@ -335,7 +409,9 @@ document.addEventListener("click", e => {
   el.dataset.id = row.id; if (row.vehicleId) el.dataset.vid = row.vehicleId;
   if (col === "fuels") amountFixed = true;
   $(title).textContent = "기록 수정"; $(".cancel", el).classList.remove("hide");
-  el.scrollIntoView({ behavior: "smooth" });
+  $("[data-del]", el.parentElement).classList.remove("hide");
+  const cs = $(".carSel", el); if (cs) { cs.value = row.vehicleId; cs.disabled = true; }
+  openSheet(SHEET[col]);
 });
 
 /* ---------- 금액·단가·주유량 자동 계산 ---------- */
@@ -397,8 +473,8 @@ let stations = [];
 function pickStation(i) {
   const s = stations[i]; if (!s) return;
   F.station.value = s.OS_NM; F.price.value = s.PRICE; recalc("price");
+  $$(".pick").forEach((b, n) => b.classList.toggle("on", n === +i));
 }
-$("#stationList").onchange = e => pickStation(e.target.value);
 async function findStations() {
   const v = car(), msg = $("#stationMsg");
   if (!v) return msg.textContent = "먼저 차량을 등록하세요.";
@@ -413,7 +489,7 @@ async function findStations() {
       stations = (await res.json()).RESULT?.OIL || [];
       if (car()?.id !== v.id) return;
       if (!stations.length) return msg.textContent = "반경 3km 안에 주유소가 없습니다.";
-      $("#stationList").innerHTML = stations.map((s,i) => `<option value="${i}">${esc(s.OS_NM)} · ${num(s.PRICE)}원 · ${num(s.DISTANCE/1000, 2)}km</option>`).join("");
+      $("#stationListWrap").innerHTML = stations.map((s,i) => `<button type="button" class="pick" data-pick="${i}"><span>${esc(s.OS_NM)}<br><small>${num(s.DISTANCE/1000, 2)}km</small></span><b>${num(s.PRICE)}원</b></button>`).join("");
       $("#stationListWrap").classList.remove("hide");
       msg.textContent = `${FUEL[v.fuel].name} 가격을 입력했습니다 (오피넷). 다르면 고치세요.`;
       if (!$("#fuelForm").dataset.id) pickStation(0);
@@ -422,20 +498,34 @@ async function findStations() {
 }
 $("#findBtn").onclick = findStations;
 
-/* ---------- 탭·백업·시작 ---------- */
-function showTab(name) {
-  $$("section").forEach(s => s.classList.toggle("hide", s.id !== "tab-" + name));
-  $$("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === name));
-  scrollTo(0, 0);
-}
-$$("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
-$$("#period button").forEach(b => b.onclick = () => {
-  period = b.dataset.p; $$("#period button").forEach(x => x.classList.toggle("on", x === b)); render();
+/* ---------- 버튼·백업·시작 ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"), t = e.target;
+  if (t.classList.contains("overlay") || b?.hasAttribute("data-close")) return closeSheet();
+  if (!b) return;
+  if (b.dataset.open) { resetForm("vehicles"); openSheet(b.dataset.open); }
+  if (b.dataset.add) {
+    if (!car()) return openSheet("carSheet");
+    resetForm(b.dataset.add); openSheet(SHEET[b.dataset.add]);
+  }
+  if (b.dataset.car) selectCar(b.dataset.car);
+  if (b.dataset.pick) pickStation(b.dataset.pick);
 });
-$("#curVehicle").onchange = () => {
-  localStorage.setItem("fuelLog.car", $("#curVehicle").value);
+document.addEventListener("keydown", e => e.key === "Escape" && closeSheet());
+const mark = (box, b) => $$("button", box).forEach(x => x.classList.toggle("on", x === b));
+$$("#period button").forEach(b => b.onclick = () => { period = b.dataset.p; mark($("#period"), b); render(); });
+$$("#metric button").forEach(b => b.onclick = () => { metric = b.dataset.m; mark($("#metric"), b); render(); });
+$$("#filters button").forEach(b => b.onclick = () => { filter = b.dataset.f; mark($("#filters"), b); render(); });
+function selectCar(id) {
+  $("#curVehicle").value = id; localStorage.setItem("fuelLog.car", id);
   resetForm("fuels"); resetForm("maints"); render();
-};
+}
+// 입력 창 안에서 차량을 바꿀 때는 적던 내용을 지우지 않는다
+$$(".carSel").forEach(c => c.onchange = () => {
+  $("#curVehicle").value = c.value; localStorage.setItem("fuelLog.car", c.value);
+  stations = []; $("#stationListWrap").classList.add("hide"); $("#stationMsg").textContent = "";
+  render();
+});
 $("#exportBtn").onclick = () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" }));
@@ -459,7 +549,7 @@ initFirebase().catch(e => alert("Firebase 연결 실패: " + e.message));
 // 휴대폰 자동화에서 넘긴 문자: 주소 뒤에 #sms=문자내용
 const hash = new URLSearchParams(location.hash.slice(1));
 if (hash.get("sms")) {
-  $("#sms").value = hash.get("sms"); applySMS();
+  openSheet("fuelSheet"); $("#sms").value = hash.get("sms"); applySMS();
   history.replaceState(null, "", location.pathname);
 }
 </script>
